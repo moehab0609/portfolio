@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mohamed Ehab Ahmed | AI Engineer &amp; Underwater Robotics SW Engineer</title>
+<meta name="description" content="Mohamed Ehab Ahmed — AI Engineer and Underwater Robotics Software Engineer. Founder of AAST Triton ROVs, 3rd place worldwide at the MATE ROV World Championship 2026." />
+<meta property="og:title" content="Mohamed Ehab Ahmed | AI Engineer" />
+<meta property="og:description" content="Agentic AI, RAG systems and underwater robotics. 3rd worldwide — MATE ROV World Championship 2026." />
+<meta property="og:image" content="assets/img/profile.jpg" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --primary:#1e9be6;        /* main light-blue (buttons, accents) */
+    --primary-dark:#137fc2;   /* hover */
+    --tint:#e8f6ff;           /* stat boxes, chips */
+    --tint-2:#d3eeff;
+    --ink:#14181f;
+    --text:#3b4350;
+    --muted:#6b7482;
+    --line:#e6ebf1;
+    --radius:14px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:"Work Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{color:var(--ink);line-height:1.15}
+  section{padding:96px 0}
+  .eyebrow{display:inline-block;font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin-bottom:10px}
+  .section-title{font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:14px}
+  .section-sub{max-width:640px;color:var(--muted);margin-bottom:48px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;font-weight:600;padding:12px 22px;border-radius:6px;transition:background .2s,transform .2s;border:0;cursor:pointer;font-size:.95rem}
+  .btn:hover{background:var(--primary-dark);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{background:var(--tint);border-color:var(--tint-2)}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+  header.scrolled{border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.35rem;color:var(--ink)}
+  .logo-mark{width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:1.1rem}
+  .nav-links{display:flex;align-items:center;gap:6px;list-style:none}
+  .nav-links a{font-weight:500;font-size:.93rem;padding:8px 14px;border-radius:6px;color:var(--ink);transition:background .2s,color .2s}
+  .nav-links a:hover{background:var(--tint)}
+  .nav-links a.active{background:var(--primary);color:#fff}
+  .nav-links .btn{margin-left:10px;padding:10px 20px;color:#fff}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .menu-btn span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.3s}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:72px 0 80px;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-120px;right:-160px;width:760px;height:760px;background:radial-gradient(closest-side,#bfe5ff 0%,rgba(191,229,255,.55) 45%,rgba(255,255,255,0) 100%);z-index:-1}
+  .hero::after{content:"";position:absolute;bottom:-200px;right:-60px;width:520px;height:520px;background:radial-gradient(closest-side,#d6f6ff 0%,rgba(214,246,255,0) 100%);z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.2rem,4.4vw,3.25rem);margin-bottom:22px;letter-spacing:-.01em}
+  .hero p.lead{font-size:1.08rem;max-width:540px;margin-bottom:30px}
+  .hl{text-decoration:underline;text-decoration-color:#8fd0f7;text-decoration-thickness:3px;text-underline-offset:4px;color:var(--ink);font-weight:500}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:64px;max-width:560px}
+  .stat{background:var(--tint);padding:22px 12px;text-align:center;border-radius:6px}
+  .stat b{display:block;font-size:1.6rem;color:var(--ink);font-weight:600}
+  .stat span{font-size:.8rem;line-height:1.35;display:block;color:var(--muted)}
+  .hero-card{background:#fff;border-radius:22px;box-shadow:0 30px 60px -20px rgba(30,155,230,.28),0 0 0 1px rgba(20,24,31,.04);overflow:hidden;aspect-ratio:4/5;max-width:440px;margin-left:auto}
+  .hero-card img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+  .about-text p{margin-bottom:16px}
+  .info-card{border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .info-card h3{font-size:1.05rem;margin-bottom:16px}
+  .info-row{padding:12px 0;border-top:1px solid var(--line)}
+  .info-row:first-of-type{border-top:0;padding-top:0}
+  .info-row strong{display:block;color:var(--ink);font-weight:600}
+  .info-row small{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{background:var(--tint);color:#0d5f91;font-size:.82rem;font-weight:500;padding:5px 12px;border-radius:999px}
+
+  /* ---------- Skills ---------- */
+  .skills{background:linear-gradient(180deg,#f5fbff 0%,#fff 100%)}
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .skill-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .skill-card h3{font-size:1rem;margin-bottom:12px}
+
+  /* ---------- Timeline ---------- */
+  .timeline{position:relative;max-width:860px}
+  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--tint-2)}
+  .t-item{position:relative;padding-left:44px;margin-bottom:38px}
+  .t-item::before{content:"";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--primary)}
+  .t-meta{font-size:.85rem;color:var(--primary);font-weight:600}
+  .t-item h3{font-size:1.15rem;margin:2px 0}
+  .t-org{color:var(--muted);font-size:.92rem;margin-bottom:10px}
+  .t-item ul{padding-left:18px}
+  .t-item li{margin-bottom:6px}
+
+  /* ---------- Projects ---------- */
+  .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+  .project{border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;background:#fff}
+  .project:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(30,155,230,.45);border-color:var(--tint-2)}
+  .project .tag{font-size:.78rem;font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:.06em}
+  .project h3{font-size:1.2rem;margin:6px 0 12px}
+  .project ul{padding-left:18px;margin-bottom:18px;flex:1}
+  .project li{margin-bottom:6px;font-size:.95rem}
+  .project .chips{margin-bottom:20px}
+  .link{font-weight:600;color:var(--primary);display:inline-flex;align-items:center;gap:6px}
+  .link:hover{color:var(--primary-dark)}
+
+  /* ---------- Awards ---------- */
+  .awards{background:#f5fbff}
+  .award-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .award{background:#fff;border-radius:var(--radius);padding:26px;border:1px solid var(--line)}
+  .award .place{font-size:2.2rem;font-weight:700;color:var(--primary);line-height:1}
+  .award h3{font-size:1.05rem;margin:10px 0 6px}
+  .award p{font-size:.92rem;color:var(--muted)}
+
+  /* ---------- Media ---------- */
+  .media-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .media-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+  .media-card img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+  .media-card:hover img{transform:scale(1.03)}
+  .media-card .cap{padding:16px 20px}
+  .media-card .cap strong{color:var(--ink);display:block}
+  .media-card .cap small{color:var(--muted)}
+  .badge-tv{display:inline-block;background:var(--primary);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:4px;margin-bottom:6px;letter-spacing:.05em}
+  .gallery{display:grid;grid-template-columns:1fr 1.33fr;gap:22px;margin-top:22px}
+  .gallery .media-card img{aspect-ratio:auto;height:420px}
+
+  /* ---------- Certificates ---------- */
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+  .cert{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .cert:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px rgba(30,155,230,.5)}
+  .cert-thumb{background:#f3f8fc;height:160px;display:grid;place-items:center;cursor:zoom-in;padding:10px}
+  .cert-thumb img{max-height:140px;width:auto;object-fit:contain;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .cert-body{padding:14px 16px}
+  .cert-body strong{display:block;font-size:.93rem;color:var(--ink);line-height:1.35}
+  .cert-body small{color:var(--muted);font-size:.8rem}
+  .cert-body a{display:inline-block;margin-top:6px;font-size:.82rem}
+
+  /* ---------- Contact ---------- */
+  .contact-box{background:linear-gradient(135deg,#1e9be6 0%,#5cc3f5 100%);border-radius:24px;padding:64px 48px;color:#fff;text-align:center}
+  .contact-box h2{color:#fff;font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:12px}
+  .contact-box p{opacity:.95;max-width:560px;margin:0 auto 28px}
+  .contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .contact-links a{background:#fff;color:var(--ink);font-weight:600;padding:12px 22px;border-radius:6px;display:inline-flex;gap:8px;align-items:center;transition:transform .2s}
+  .contact-links a:hover{transform:translateY(-2px)}
+  .contact-links svg{width:18px;height:18px}
+  footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.88rem}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{position:fixed;inset:0;background:rgba(10,20,30,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-height:88vh;max-width:92vw;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lightbox button{position:absolute;top:18px;right:22px;background:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid,.about-grid{grid-template-columns:1fr}
+    .hero-card{margin:0 auto;max-width:380px;order:-1}
+    .stats{margin-top:44px}
+    .media-grid,.gallery{grid-template-columns:1fr}
+    .gallery .media-card img{height:auto}
+  }
+  @media (max-width:860px){
+    .menu-btn{display:block}
+    .nav-links{position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 24px 20px;gap:2px;border-bottom:1px solid var(--line);display:none}
+    .nav-links.open{display:flex}
+    .nav-links .btn{margin:8px 0 0;justify-content:center}
+    section{padding:72px 0}
+    .contact-box{padding:48px 24px}
+  }
+  @media (max-width:480px){.stat b{font-size:1.3rem}.stat span{font-size:.74rem}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="container nav">
+    <a href="#home" class="logo"><span class="logo-mark">M</span>Mohamed Ehab</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#media">Media</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact" class="btn">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <h1>Hello, I’m<br/>Mohamed Ehab Ahmed</h1>
+      <p class="lead">I’m an <span class="hl">AI Engineer</span> and <span class="hl">Underwater Robotics</span> Software Engineer based in Alexandria or Cairo, Egypt, and open to relocation. I build agentic AI workflows and RAG systems that answer from trusted documents, and I founded AAST Triton ROVs, which placed 3rd worldwide at the 2026 MATE ROV World Championship.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn">Say Hello!</a>
+        <a href="assets/Mohamed_Ehab_Ahmed_CV.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="assets/img/profile.jpg" alt="Portrait of Mohamed Ehab Ahmed" />
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="container">
+    <span class="eyebrow">About me</span>
+    <h2 class="section-title">AI engineering meets underwater robotics</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I’m a Computer Engineering student at the Arab Academy for Science, Technology and Maritime Transport (AASTMT), graduating in January 2027, working at the intersection of AI engineering and underwater robotics.</p>
+        <p><strong>Agentic AI &amp; AI engineering.</strong> I build AI systems, including agentic workflows that turn requests into structured, reviewable engineering outputs, and RAG pipelines that answer from trusted documents. I also build machine learning applications and serve them through REST APIs.</p>
+        <p><strong>Underwater robotics.</strong> I work on autonomous and remotely operated underwater vehicles (AUVs and ROVs), with a focus on computer vision and navigation. I founded AAST Triton ROVs and led the team to 3rd place worldwide at the 2026 MATE ROV World Championship and 4th place in 2025.</p>
+      </div>
+      <div class="info-card reveal">
+        <h3>Quick facts</h3>
+        <div class="info-row"><strong>B.Sc. Computer Engineering</strong><small>AASTMT · Sep 2022 – Jan 2027</small></div>
+        <div class="info-row"><strong>B.Sc. Computer Engineering (Dual Degree)</strong><small>University of Northampton · Sep 2022 – Jan 2027</small></div>
+        <div class="info-row"><strong>Location</strong><small>Alexandria or Cairo, Egypt · Open to relocation</small></div>
+        <div class="info-row"><strong>Military Status</strong><small>Exempted</small></div>
+        <div class="info-row"><strong>Languages</strong>
+          <div class="chips"><span class="chip">Arabic — Native</span><span class="chip">English — B2</span><span class="chip">German — A2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="skills" id="skills">
+  <div class="container">
+    <span class="eyebrow">Skills</span>
+    <h2 class="section-title">What I work with</h2>
+    <p class="section-sub">From classical ML to multi-agent LLM systems, with a focus on making AI outputs reliable, grounded and reviewable.</p>
+    <div class="skill-grid">
+      <div class="skill-card reveal"><h3>AI &amp; LLMs</h3><div class="chips"><span class="chip">RAG</span><span class="chip">AI Agents</span><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">FAISS</span><span class="chip">ChromaDB</span><span class="chip">Prompt Engineering</span><span class="chip">Structured Outputs</span><span class="chip">Pydantic</span><span class="chip">Guardrails</span><span class="chip">Hybrid Search</span><span class="chip">Reranking</span><span class="chip">Human-in-the-Loop</span><span class="chip">RAG Evaluation</span></div></div>
+      <div class="skill-card reveal"><h3>Machine &amp; Deep Learning</h3><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">scikit-learn</span><span class="chip">CNNs</span><span class="chip">Transfer Learning</span><span class="chip">Model Fine-Tuning</span><span class="chip">Model Evaluation</span><span class="chip">Computer Vision</span></div></div>
+      <div class="skill-card reveal"><h3>Engineering &amp; Deployment</h3><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">Docker</span><span class="chip">MLOps</span><span class="chip">Uvicorn</span><span class="chip">SQLite</span><span class="chip">Streamlit</span><span class="chip">Pytest</span></div></div>
+      <div class="skill-card reveal"><h3>Tools &amp; Robotics</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Linux (Ubuntu)</span><span class="chip">Pixhawk</span><span class="chip">Roboflow</span><span class="chip">ROV / AUV Systems</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="container">
+    <span class="eyebrow">Experience</span>
+    <h2 class="section-title">Where I’ve worked and led</h2>
+    <p class="section-sub">Leadership, AI programs and hands-on engineering roles.</p>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-meta">Aug 2026 – Nov 2026</div>
+        <h3>Data Science, AI &amp; Machine Learning Program</h3>
+        <div class="t-org">Andalusia Academy · Alexandria, Egypt</div>
+        <ul>
+          <li>Built REX AI Smart Academy, a multi-agent AI system covering curriculum research, course-document generation and marketing.</li>
+          <li>Added a human approval workflow in LangGraph so each agent pauses for review, editing or regeneration, with state saved in SQLite.</li>
+        </ul>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-meta">Oct 2024 – Jul 2026</div>
+        <h3>Founder &amp; CEO</h3>
+        <div class="t-org">AAST Triton ROVs · Alexandria, Egypt</div>
+        <ul>
+          <li>Founded and led the AASTMT underwater robotics team, supervising the mechanical, electrical and software subteams.</li>
+          <li>Led the team to 3rd place worldwide at the MATE ROV World Championship 2026 in St. John’s, Canada, winning the Technical Report and Engineering Presentation awards.</li>
+          <li>Placed 4th worldwide at the 2025 World Championship in Alpena, Michigan, after winning 1st place in the AASTMT category both years.</li>
+          <li>Ran recruitment, interviews and training workshops, and set up the Technical Documentation subteam.</li>
+          <li>Led sponsorship meetings, wrote proposals, secured a component sponsorship and managed the team budget.</li>
+          <li>Represented the team on MBC Masr and Extra News.</li>
+        </ul>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-meta">Aug 2024 – Sep 2024</div>
+        <h3>Future Skills For All Initiative — AI Engineering</h3>
+        <div class="t-org">Mohammed Bin Rashid Al Maktoum Knowledge Foundation &amp; UNDP · UAE</div>
+        <ul><li>Selected as a participant in the #FutureSkills4All initiative by UNDP and the Mohammed bin Rashid Al Maktoum Knowledge Foundation.</li></ul>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-meta">Aug 2024</div>
+        <h3>Software Engineer Intern</h3>
+        <div class="t-org">ANRPC Petroleum · Alexandria, Egypt</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-meta">Jul 2024 – Aug 2024</div>
+        <h3>AI Training Program</h3>
+        <div class="t-org">Telecom Egypt · Alexandria, Egypt</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-meta">Jul 2023 – Sep 2024</div>
+        <h3>Software Team Member</h3>
+        <div class="t-org">Abydos ROV Team</div>
+        <ul>
+          <li>Worked on the Pixhawk flight controller and control algorithms for the ROV.</li>
+          <li>Built computer vision models to classify fish species using Roboflow.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" style="background:#f5fbff">
+  <div class="container">
+    <span class="eyebrow">Portfolio</span>
+    <h2 class="section-title">Featured projects</h2>
+    <p class="section-sub">Production-style AI systems with validation, guardrails and human review built in.</p>
+    <div class="project-grid">
+      <article class="project reveal">
+        <span class="tag">Multi-Agent System · Nov 2026</span>
+        <h3>REX AI Smart Academy</h3>
+        <ul>
+          <li>Multi-agent platform automating curriculum research, course-document generation and marketing campaign drafting for a training academy.</li>
+          <li>Research-to-curriculum pipeline (Tavily + Groq) with schema-validated JSON and code checks on hours, outcome coverage and citations.</li>
+          <li>Generates 10 types of branded English and Arabic PDF course documents.</li>
+          <li>Human-in-the-loop approval with LangGraph interrupts, SQLite checkpointing and rule-based marketing guardrails.</li>
+        </ul>
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">Groq</span><span class="chip">Tavily</span><span class="chip">Streamlit</span><span class="chip">WeasyPrint</span><span class="chip">Pytest</span></div>
+        <a class="link" href="https://github.com/sagedkhaled263/REX-AI-Smart-Academy-Multi-Agent-System" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="project reveal">
+        <span class="tag">Agentic AI · Sep 2026</span>
+        <h3>RoboForge AI — Agentic AUV Design System</h3>
+        <ul>
+          <li>Agentic workflow that converts AUV design requests into structured requirements and candidate engineering solutions.</li>
+          <li>LangGraph state workflow for requirements analysis, evidence retrieval, candidate generation, scoring, human review and revision.</li>
+          <li>Pydantic and TypedDict schemas validate requirements, evidence, designs and scores.</li>
+        </ul>
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">Pydantic</span><span class="chip">LLM APIs</span><span class="chip">Web Search</span></div>
+        <a class="link" href="https://github.com/moehab0609/RoboForge_ai" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="project reveal">
+        <span class="tag">RAG System · Sep 2026</span>
+        <h3>MATE ROV Manual Assistant</h3>
+        <ul>
+          <li>RAG system answering questions about MATE ROV competition manuals with grounded page and section citations.</li>
+          <li>Isolated ChromaDB collections per competition class prevent cross-class rule retrieval by design.</li>
+          <li>Section-aware hybrid chunking and confidence checks so the system declines unsupported questions.</li>
+          <li>Passed 7/7 manual-review tests, including hallucination resistance and class isolation.</li>
+        </ul>
+        <div class="chips"><span class="chip">Sentence Transformers</span><span class="chip">ChromaDB</span><span class="chip">Groq</span><span class="chip">Streamlit</span></div>
+        <a class="link" href="https://github.com/moehab0609/mate-rov-rag" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AWARDS ================= -->
+<section id="awards">
+  <div class="container">
+    <span class="eyebrow">Honors &amp; Awards</span>
+    <h2 class="section-title">Competing on the world stage</h2>
+    <p class="section-sub">Results with AAST Triton ROVs at the MATE ROV World Championship.</p>
+    <div class="award-grid">
+      <div class="award reveal"><div class="place">3rd</div><h3>MATE ROV World Championship 2026</h3><p>St. John’s, Newfoundland, Canada · 3rd worldwide among 36 teams</p></div>
+      <div class="award reveal"><div class="place">🏆</div><h3>Best Technical Report &amp; Best Engineering Presentation</h3><p>Special awards · MATE ROV World Championship 2026</p></div>
+      <div class="award reveal"><div class="place">4th</div><h3>MATE ROV World Championship 2025</h3><p>Alpena, Michigan, USA · 4th worldwide among 24 teams</p></div>
+      <div class="award reveal"><div class="place">1st</div><h3>AASTMT Category Winner</h3><p>1st place in the AASTMT category in both 2025 and 2026</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEDIA ================= -->
+<section id="media" style="background:#f5fbff">
+  <div class="container">
+    <span class="eyebrow">In the media</span>
+    <h2 class="section-title">TV interviews after the world win</h2>
+    <p class="section-sub">After placing 3rd worldwide at the 2026 MATE ROV World Championship, the team was featured on Egyptian national TV.</p>
+    <div class="media-grid">
+      <figure class="media-card reveal" data-full="assets/img/tv-mbc.jpg">
+        <img src="assets/img/tv-mbc.jpg" alt="AAST Triton ROVs team interview on MBC Masr" loading="lazy" />
+        <figcaption class="cap"><span class="badge-tv">TV</span><strong>MBC Masr</strong><small>Interview on the team’s run at the MATE ROV World Championship, where 7 Egyptian teams competed.</small></figcaption>
+      </figure>
+      <figure class="media-card reveal" data-full="assets/img/tv-extra-news.jpg">
+        <img src="assets/img/tv-extra-news.jpg" alt="Interview on Extra News about the 3rd place worldwide finish" loading="lazy" />
+        <figcaption class="cap"><span class="badge-tv">TV</span><strong>Extra News — “This Morning”</strong><small>An Egyptian team takes 3rd place worldwide and 1st in the Arab world at the underwater robotics championship in Canada.</small></figcaption>
+      </figure>
+    </div>
+    <div class="gallery">
+      <figure class="media-card reveal" data-full="assets/img/team-2025-noaa.jpg">
+        <img src="assets/img/team-2025-noaa.jpg" alt="Team photo at NOAA Thunder Bay with the ROV, 2025" loading="lazy" style="object-position:center 35%" />
+        <figcaption class="cap"><strong>World Championship 2025</strong><small>NOAA Thunder Bay, Alpena, Michigan · 4th worldwide</small></figcaption>
+      </figure>
+      <figure class="media-card reveal" data-full="assets/img/team-2026-worlds.jpg">
+        <img src="assets/img/team-2026-worlds.jpg" alt="Team photo at the 2026 MATE ROV World Championship in St. John's" loading="lazy" />
+        <figcaption class="cap"><strong>World Championship 2026</strong><small>St. John’s, Newfoundland &amp; Labrador, Canada · 3rd worldwide</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATES ================= -->
+<section id="certificates">
+  <div class="container">
+    <span class="eyebrow">Certifications</span>
+    <h2 class="section-title">Certificates &amp; training</h2>
+    <p class="section-sub">Click any certificate to view it full size.</p>
+    <div class="cert-grid">
+      <div class="cert reveal"><div class="cert-thumb" data-full="assets/certs/mate-2026-3rd-place.jpg"><img src="assets/certs/mate-2026-3rd-place.jpg" alt="MATE ROV World Championship 2026 3rd place certificate" loading="lazy" /></div><div class="cert-body"><strong>MATE ROV World Championship — 3rd Place</strong><small>Marine Technology Society · 2026</small></div></div>
+      <div class="cert reveal"><div class="cert-thumb" data-full="assets/certs/aastmt-mate-2026-honor.jpg"><img src="assets/certs/aastmt-mate-2026-honor.jpg" alt="AASTMT certificate of appreciation" loading="lazy" /></div><div class="cert-body"><strong>Certificate of Appreciation — MATE ROV 2026</strong><small>Arab Academy for Science, Technology &amp; Maritime Transport</small></div></div>
+      <div class="cert reveal"><div class="cert-thumb" data-full="assets/certs/mate-2025-participation.jpg"><img src="assets/certs/mate-2025-participation.jpg" alt="MATE ROV World Championship 2025 certificate" loading="lazy" /></div><div class="cert-body"><strong>MATE ROV World Championship 2025</strong><small>Marine Technology Society · Participation</small></div></div>
+      <div class="cert reveal"><div class="cert-thumb" data-full="assets/certs/ibm-ai-engineering.jpg"><img src="assets/certs/ibm-ai-engineering.jpg" alt="IBM AI Engineering Professional Certificate" loading="lazy" /></div><div class="cert-body"><strong>IBM AI Engineering Professional Certificate</strong><small>IBM · Coursera · 2024</small><br/><a class="link" href="https://www.coursera.org/account/accomplishments/specialization/VXOMSFAKPRXP" target="_blank" rel="noopener">Verify →</a></div></div>
+      <div class="cert reveal"><div class="cert-thumb" data-full="assets/certs/ibm-ai-engineering-badge.jpg"><img src="assets/certs/ibm-ai-engineering-badge.jpg" alt="IBM AI Engineering badge" loading="lazy" /></div><div class="cert-body"><strong>IBM AI Engineering Badge</strong><small>IBM · Coursera</small></div></div>
+      <div class="cert reveal"><div class="cert-thumb" data-full="assets/certs/undp-ai-engineer-l1.jpg"><img src="assets/certs/undp-ai-engineer-l1.jpg" alt="Artificial Intelligence Engineer L1 badge" loading="lazy" /></div><div class="cert-body"><strong>Artificial Intelligence Engineer L1</strong><small>UNDP &amp; MBRF · Future Skills For All · 2024</small></div></div>
+      <div class="cert reveal"><div class="cert-thumb" data-full="assets/certs/andalusia-ai-ml.jpg"><img src="assets/certs/andalusia-ai-ml.jpg" alt="Andalusia Academy Data Science, AI and Machine Learning certificate" loading="lazy" /></div><div class="cert-body"><strong>Data Science, AI &amp; Machine Learning (100 hrs)</strong><small>Andalusia Academy · 2026</small><br/><a class="link" href="https://drive.google.com/file/d/1LeOkPd9JbldL4KkLesB0uphVIf_MjhGR/view?usp=sharing" target="_blank" rel="noopener">View →</a></div></div>
+      <div class="cert reveal"><div class="cert-thumb" data-full="assets/certs/telecom-egypt-ai.jpg"><img src="assets/certs/telecom-egypt-ai.jpg" alt="Telecom Egypt Artificial Intelligence certificate" loading="lazy" /></div><div class="cert-body"><strong>Artificial Intelligence — Machine &amp; Deep Learning</strong><small>Telecom Egypt (WE) · 2024</small><br/><a class="link" href="https://drive.google.com/file/d/1EqK71pD66d5ckffj1cfpHMFbahqFnh4w/view?usp=sharing" target="_blank" rel="noopener">View →</a></div></div>
+      <div class="cert reveal"><div class="cert-thumb" data-full="assets/certs/anrpc-internship.jpg"><img src="assets/certs/anrpc-internship.jpg" alt="ANRPC internship certificate" loading="lazy" /></div><div class="cert-body"><strong>Software Engineering Internship</strong><small>ANRPC Petroleum · 2024</small></div></div>
+      <div class="cert reveal"><div class="cert-thumb" data-full="assets/certs/claude-101.jpg"><img src="assets/certs/claude-101.jpg" alt="Claude 101 course completion badge" loading="lazy" /></div><div class="cert-body"><strong>Claude 101</strong><small>Claude Academy</small><br/><a class="link" href="https://academy.claude.com/verify/ba0dd2db9347f14d408c779a2177b542" target="_blank" rel="noopener">Verify →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <h2>Let’s build something together</h2>
+      <p>Open to AI engineering roles, collaborations and robotics projects. Drop me a message and I’ll get back to you.</p>
+      <div class="contact-links">
+        <a href="mailto:m.ehab0609@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>m.ehab0609@gmail.com</a>
+        <a href="https://www.linkedin.com/in/mohamedehab2004" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        <a href="https://github.com/moehab0609" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+        <a href="https://aastmt-triton.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Triton ROVs</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">© <span id="year"></span> Mohamed Ehab Ahmed · Built with care in Egypt</div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button aria-label="Close preview">×</button>
+  <img alt="" />
+</div>
+
+<script>
+  // Mobile menu
+  const menuBtn = document.querySelector('.menu-btn');
+  const navLinks = document.querySelector('.nav-links');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Header border on scroll
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+  // Highlight the nav link of the section in view
+  const links = [...document.querySelectorAll('.nav-links a:not(.btn)')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => spy.observe(s));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Lightbox for certificates and media
+  const lb = document.querySelector('.lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('[data-full]').forEach(el => el.addEventListener('click', () => {
+    lbImg.src = el.dataset.full;
+    lbImg.alt = el.querySelector('img')?.alt || '';
+    lb.classList.add('open');
+  }));
+  const closeLb = () => lb.classList.remove('open');
+  lb.addEventListener('click', e => { if (e.target !== lbImg) closeLb(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
