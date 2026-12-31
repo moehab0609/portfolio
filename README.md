@@ -2,7 +2,7 @@
 
 Static site: index.html + assets/. No build step, no dependencies.
 
-## Deploy to Vercel (no coding)
+## Deploy to Vercel 
 1. Go to github.com → New repository → name it `portfolio` → Create.
 2. Click "uploading an existing file" and drag in EVERYTHING inside this folder
    (index.html, README.md and the assets folder). Commit.
